@@ -1,0 +1,45 @@
+# 评估流程配置
+
+# 数据集配置
+dataset:
+  input_file: ""  # 测试数据路径，运行时指定
+  output_dir: "./gsb/outputs"
+  sample_size: null  # null表示评估全部，数字表示采样数量
+  format: "json"  # 数据格式: json | jsonl
+
+# 比较模式配置
+comparison:
+  mode: "pairwise"  # pairwise | absolute
+  pred_field: ""  # 预测结果字段名（OursBench格式时使用）
+  gt_field: ""      # ground truth字段名（OursBench格式时使用）
+  data_format: "auto"      # 数据格式: oursbench | standard | auto（自动检测）
+
+# GSB评分配置（仅pairwise模式使用）
+gsb:
+  good_score: 1     # A更好
+  same_score: 0     # 相当
+  bad_score: -1     # A更差
+
+# 并发配置
+concurrency:
+  max_workers: 5       # 同时评估的样本数
+  retry_times: 3       # 失败重试次数
+  retry_delay: 2       # 重试间隔(秒)
+  timeout: 120         # 单次请求超时(秒)
+  save_interval: 10    # 断点保存间隔（每N个样本保存一次）
+
+# 输出配置
+output:
+  save_detailed_results: true    # 保存详细结果
+  save_aggregated_stats: true    # 保存聚合统计
+  save_intermediate: true        # 保存中间结果（用于断点续评）
+  print_prompt: false            # 是否打印每次评估的完整prompt到控制台（调试用，输出量较大）
+  report_format:                 # 报告格式
+    - "json"
+    - "txt"
+
+# 日志配置
+logging:
+  level: "INFO"      # DEBUG | INFO | WARNING | ERROR
+  file: "./gsb/outputs/evaluation.log"
+  console: true

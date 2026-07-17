@@ -1,0 +1,38 @@
+# Judge模型配置
+# 支持云端模型和本地开源模型（OpenAI兼容接口）
+
+cloud_api:
+  base_url: ""
+  api_key: ""
+  proxy:
+    http://: ""
+    https://: ""
+
+# Judge模型列表
+judge_models:
+  - name: "qwen3.6-plus"
+    model_type: "cloud_api"
+    timeout: 120
+    max_tokens: 2048
+    temperature: 0.0
+    description: "Qwen3.6 Plus，综合能力强"
+
+  - name: "glm-5.1"
+    model_type: "cloud_api"
+    timeout: 120
+    max_tokens: 2048
+    temperature: 0.0
+    description: "glm-5.1"
+
+  - name: "deepseek-v4-flash"
+    model_type: "cloud_api"
+    timeout: 120
+    max_tokens: 2048
+    temperature: 0.0
+    description: "deepseek-v4-flash"
+
+
+# 投票策略配置
+voting:
+  strategy: "majority"  # majority | unanimous | weighted
+  min_agreement: 3      # 至少需要多少模型达成一致（仅对majority生效）
